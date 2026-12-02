@@ -13,14 +13,15 @@ const sections: PrivacySection[] = [
   {
     title: '1. Who this notice is for',
     paragraphs: [
-      'This notice explains how Coalesce Digital handles personal information when people contact us or receive messages from us through WhatsApp. It applies to customers, prospective customers and business contacts.'
+      'This notice explains how Coalesce Digital handles personal information when people contact us or receive messages from us through WhatsApp. It applies to customers, prospective customers and business contacts.',
+      'Business name: Coalesce Digital. Business address: 18 Lotus Street, Auckland Park, Vereeniging, South Africa.'
     ]
   },
   {
     title: '2. Information we may collect',
     paragraphs: [
       'Depending on how you interact with us, we may collect your name, business name, phone number or WhatsApp ID, the messages you send and receive, enquiry details, the services you are interested in, and records of consent, opt-outs and enquiry status.',
-      'We may also find business contact details in public business listings or other public sources. A business contact appearing in a public listing does not mean that person has opted in to receive WhatsApp marketing from us. We must have an appropriate basis and permission where required before sending marketing messages.'
+      'We may also find business contact details in public business listings or other public sources. A business contact appearing in a public listing does not mean that person has opted in to receive WhatsApp marketing from us. We will not treat a public listing as consent to WhatsApp marketing.'
     ]
   },
   {
@@ -32,24 +33,31 @@ const sections: PrivacySection[] = [
     ]
   },
   {
-    title: '4. Who may handle the information',
-    paragraphs: ['Our enquiry process uses the following service providers and people:'],
+    title: '4. Who may handle the information and where it may be processed',
+    paragraphs: ['Our enquiry process may involve the following service providers and people:'],
     bullets: [
-      'WhatsApp / Meta: to send and receive WhatsApp messages.',
-      'n8n: to route messages and automate parts of our enquiry workflow.',
-      'Google Sheets: to track enquiry details, status and communication preferences.',
-      'Authorised Coalesce team members: to review and respond to enquiries and prepare relevant concepts or proposals.'
+      'WhatsApp / Meta: provides the messaging service. Meta says WhatsApp Business Cloud API operates on Meta data centres, including facilities in the United States and European Union. Meta may also use other group companies and service providers internationally.',
+      'n8n: routes messages and automates parts of our enquiry workflow. If we use n8n Cloud, n8n currently says its cloud infrastructure and stored data are hosted on Microsoft Azure in the European Union. n8n also lists support and service operations in the United States and United Kingdom. If our workflow is self-hosted, the hosting location depends on the server and hosting provider we chose.',
+      'Google Sheets: tracks enquiry details, status and communication preferences. Google operates services globally. Google Workspace offers data-region controls for certain eligible editions and configurations, but Coalesce has not verified that a specific region has been selected for the account used for these enquiries.',
+      'Authorised Coalesce team members: review and respond to enquiries and prepare relevant concepts or proposals.'
     ],
     paragraphsAfter: [
-      'These providers may process information under their own terms and privacy documentation. Before this notice is published, Coalesce must confirm the relevant provider account settings, where information may be processed, and what contractual or technical safeguards apply to any processing outside South Africa.'
+      'These providers describe security and contractual measures in their own terms. Meta describes technical, organisational and contractual security measures for WhatsApp Business services. n8n describes logical separation of cloud customer instances, credential-handling controls and configurable execution-data retention. Google describes security controls and data-processing terms for Workspace. These are provider-level descriptions, not a confirmation that Coalesce has enabled every available setting or signed every optional agreement.',
+      'Coalesce has not independently confirmed the exact WhatsApp product or Meta contracting terms in use, whether n8n is cloud-hosted or self-hosted, the hosting region of any self-hosted n8n instance, or the Google account edition and data-region settings. Information may therefore be processed outside South Africa, including in the United States, European Union or United Kingdom, depending on the services and account configuration.'
+    ],
+    links: [
+      { label: 'Meta: WhatsApp Business Cloud API data protection information', href: 'https://en-gb.facebook.com/business/business-messaging/compliance/whatsapp-gdpr' },
+      { label: 'n8n: Security and hosting information', href: 'https://n8n.io/legal/security/' },
+      { label: 'n8n: Sub-processors', href: 'https://n8n.io/legal/sub-processors/' },
+      { label: 'Google Workspace: Data regions', href: 'https://workspace.google.com/intl/en/products/admin/data-regions/' },
+      { label: 'Google Workspace: Service terms', href: 'https://workspace.google.com/terms/service-terms/' }
     ]
   },
   {
     title: '5. How long we keep information',
     paragraphs: [
-      'We will keep enquiry and communication records only for the period needed for the purposes described in this notice, or for any longer period that we are required or permitted to keep them.',
-      'Our retention period or criteria must be confirmed before publication: [INSERT CONFIRMED RETENTION PERIOD OR CLEAR RETENTION CRITERIA].',
-      'If you opt out of marketing, we may keep a limited record of your number or WhatsApp ID and opt-out status. We use that minimal record only to help prevent further marketing messages from being sent to you.'
+      'We do not currently have a fixed number of days or months for keeping enquiry records. We keep them only while they are reasonably needed to respond to and manage the enquiry, prepare or follow up on a proposal where permitted, maintain the relevant business record, or meet a legal requirement. We should review records periodically and delete or anonymise them when they are no longer needed for those purposes.',
+      'If you opt out of marketing, we may keep a limited record of your number or WhatsApp ID and opt-out status. We keep that minimal record only for as long as needed to recognise and honour your opt-out and prevent further marketing messages.'
     ]
   },
   {
@@ -57,38 +65,23 @@ const sections: PrivacySection[] = [
     paragraphs: [
       'To stop receiving WhatsApp marketing from Coalesce Digital, reply STOP to the marketing message. We will record your preference and stop sending marketing messages to that contact. You may still receive a necessary response to an enquiry you initiated, where appropriate.',
       'You can ask us to provide access to personal information we hold about you, correct information that is inaccurate or out of date, or delete information where we are able to do so. Some records may need to be retained where a legal obligation applies or where they are needed to demonstrate and respect an opt-out.',
-      'To make a privacy request, contact us using the confirmed privacy contact below. We may need to verify your identity before acting on a request.',
-      'Privacy contact: [INSERT CONFIRMED PUBLIC PRIVACY EMAIL OR OTHER REQUEST CHANNEL].'
+      'To make a privacy request, email coalesceuniversity@gmail.com. Please describe your request and the contact details you used to communicate with us. We may need to verify your identity before acting on a request.'
     ]
   },
   {
     title: '7. Questions or complaints',
     paragraphs: [
-      'If you have a concern about how your personal information is handled, please contact us first using the privacy contact details confirmed above.',
+      'If you have a concern about how your personal information is handled, please contact us at coalesceuniversity@gmail.com.',
       'You can also contact South Africa’s Information Regulator for information about your rights or to raise a complaint:'
     ],
     links: [{ label: 'Information Regulator of South Africa', href: 'https://inforegulator.org.za/' }]
-  },
-  {
-    title: '8. Business and publication details to confirm',
-    paragraphs: [
-      'This draft intentionally leaves certain details open. They must be completed and checked by Coalesce before this notice is approved or published.'
-    ],
-    bullets: [
-      'Legal business name: [INSERT CONFIRMED LEGAL BUSINESS NAME].',
-      'Business address: [INSERT CONFIRMED BUSINESS ADDRESS, IF REQUIRED].',
-      'Public privacy contact: [INSERT CONFIRMED PRIVACY EMAIL OR REQUEST CHANNEL].',
-      'Retention period or criteria: [INSERT CONFIRMED RETENTION PERIOD OR CLEAR CRITERIA].',
-      'Provider processing locations and safeguards: [CONFIRM FOR WHATSAPP / META, N8N AND GOOGLE SHEETS].',
-      'Effective date: [INSERT APPROVED EFFECTIVE DATE].'
-    ]
   }
 ];
 
 export function PrivacyPage() {
   useEffect(() => {
     document.title = 'Coalesce Digital | WhatsApp Privacy Notice';
-    const description = 'A plain-English draft explaining how Coalesce Digital handles WhatsApp enquiries and related personal information.';
+    const description = 'How Coalesce Digital handles personal information relating to WhatsApp enquiries, including purposes, service providers, retention and privacy choices.';
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
@@ -123,7 +116,7 @@ export function PrivacyPage() {
             This page explains what information we handle when you contact Coalesce Digital through WhatsApp, why we use it, and the choices available to you.
           </p>
           <div className="mt-8 border-l-2 border-[#b3de4f] bg-white px-5 py-4 text-sm leading-6 text-neutral-700">
-            <strong className="font-semibold text-black">Draft — not yet approved for publication.</strong> Items shown in square brackets need confirmation. This draft is not a statement that the notice has been legally reviewed or that it is legally compliant.
+            <strong className="font-semibold text-black">Draft — not yet approved for publication.</strong> This notice is a working draft and has not been legally reviewed. It is not a claim of legal compliance.
           </div>
 
           <div className="mt-12 space-y-10">
@@ -140,7 +133,7 @@ export function PrivacyPage() {
             ))}
           </div>
 
-          <p className="mt-4 text-xs leading-6 text-neutral-500">Effective date: [INSERT APPROVED EFFECTIVE DATE]</p>
+          <p className="mt-8 border-t border-black/10 pt-6 text-xs leading-6 text-neutral-500">Effective date: 2 December 2026</p>
         </article>
       </main>
     </div>
