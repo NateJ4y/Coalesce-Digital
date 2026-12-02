@@ -1,7 +1,15 @@
 import { useEffect } from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
-const sections = [
+type PrivacySection = {
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  paragraphsAfter?: string[];
+  links?: { label: string; href: string }[];
+};
+
+const sections: PrivacySection[] = [
   {
     title: '1. Who this notice is for',
     paragraphs: [
@@ -25,9 +33,7 @@ const sections = [
   },
   {
     title: '4. Who may handle the information',
-    paragraphs: [
-      'Our enquiry process uses the following service providers and people:',
-    ],
+    paragraphs: ['Our enquiry process uses the following service providers and people:'],
     bullets: [
       'WhatsApp / Meta: to send and receive WhatsApp messages.',
       'n8n: to route messages and automate parts of our enquiry workflow.',
@@ -61,9 +67,7 @@ const sections = [
       'If you have a concern about how your personal information is handled, please contact us first using the privacy contact details confirmed above.',
       'You can also contact South Africa’s Information Regulator for information about your rights or to raise a complaint:'
     ],
-    links: [
-      { label: 'Information Regulator of South Africa', href: 'https://inforegulator.org.za/' }
-    ]
+    links: [{ label: 'Information Regulator of South Africa', href: 'https://inforegulator.org.za/' }]
   },
   {
     title: '8. Business and publication details to confirm',
@@ -127,7 +131,7 @@ export function PrivacyPage() {
               <section key={section.title} className="border-b border-black/10 pb-9 last:border-0">
                 <h2 className="font-antonio text-2xl font-bold uppercase tracking-wide sm:text-3xl">{section.title}</h2>
                 <div className="mt-4 space-y-4 text-sm leading-7 text-neutral-700 sm:text-[15px]">
-                  {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {section.bullets && <ul className="list-disc space-y-2 pl-5">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
                   {section.paragraphsAfter?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   {section.links?.map((link) => <p key={link.href}><a className="font-semibold text-black underline decoration-[#b3de4f] decoration-2 underline-offset-4 hover:decoration-black" href={link.href} target="_blank" rel="noreferrer">{link.label}</a></p>)}
@@ -136,9 +140,7 @@ export function PrivacyPage() {
             ))}
           </div>
 
-          <p className="mt-4 text-xs leading-6 text-neutral-500">
-            Effective date: [INSERT APPROVED EFFECTIVE DATE]
-          </p>
+          <p className="mt-4 text-xs leading-6 text-neutral-500">Effective date: [INSERT APPROVED EFFECTIVE DATE]</p>
         </article>
       </main>
     </div>
