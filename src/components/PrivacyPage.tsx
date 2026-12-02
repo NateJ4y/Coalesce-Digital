@@ -107,7 +107,7 @@ export function PrivacyPage() {
       <main className="px-5 py-14 sm:px-8 sm:py-20">
         <article className="mx-auto max-w-3xl">
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-neutral-500">
-            <ShieldCheck size={15} /> Privacy notice · Draft for review
+            <ShieldCheck size={15} /> Privacy notice
           </div>
           <h1 className="mt-5 font-antonio text-4xl font-bold uppercase leading-[1.04] tracking-tight sm:text-6xl">
             WhatsApp Privacy Notice
@@ -115,10 +115,6 @@ export function PrivacyPage() {
           <p className="mt-5 max-w-2xl text-sm leading-7 text-neutral-600 sm:text-base">
             This page explains what information we handle when you contact Coalesce Digital through WhatsApp, why we use it, and the choices available to you.
           </p>
-          <div className="mt-8 border-l-2 border-[#b3de4f] bg-white px-5 py-4 text-sm leading-6 text-neutral-700">
-            <strong className="font-semibold text-black">Draft — not yet approved for publication.</strong> This notice is a working draft and has not been legally reviewed. It is not a claim of legal compliance.
-          </div>
-
           <div className="mt-12 space-y-10">
             {sections.map((section) => (
               <section key={section.title} className="border-b border-black/10 pb-9 last:border-0">
