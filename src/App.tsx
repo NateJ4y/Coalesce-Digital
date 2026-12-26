@@ -9,13 +9,17 @@ import { ServicesSection } from './components/ServicesSection';
 import { WhySection } from './components/WhySection';
 import { DetailServiceSection } from './components/DetailServiceSection';
 import { PrivacyPage } from './components/PrivacyPage';
+import { TermsPage } from './components/TermsPage';
 
 const ticker = ['Websites','Applications','Automation','Lead Acquisition','Social Media','Digital Marketing','Brand Systems','AI Workflows'];
 
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [service, setService] = useState('');
-  const isPrivacyPage = window.location.pathname.replace(/\/+$/, '') === '/privacy';
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isPrivacyPage = path === '/privacy';
+  const isTermsPage = path === '/terms';
+  const isLegalPage = isPrivacyPage || isTermsPage;
 
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>('[data-scroll-reveal]');
@@ -51,7 +55,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-x-hidden overscroll-x-none bg-[#f3f3f3] font-poppins text-[#111]">
-      {isPrivacyPage ? <PrivacyPage /> : <>
+      {isPrivacyPage ? <PrivacyPage /> : isTermsPage ? <TermsPage /> : <>
         <Navbar onContact={() => openContact()} />
         <main id="top">
           <Hero onContact={() => openContact()} onExplore={() => go('services')} onTagClick={go} />
@@ -81,9 +85,9 @@ export default function App() {
           <div><p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Service guides</p><div className="mt-4 space-y-3 text-sm"><a className="footer-link" href="/services/website-design.html">Website design</a><a className="footer-link" href="/services/digital-marketing.html">Digital marketing</a><a className="footer-link" href="/services/business-automation.html">Business automation</a><a className="footer-link" href="/services/branding.html">Brand identity</a></div></div>
           <div><p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Contact</p><div className="mt-4 space-y-3 text-sm"><a className="footer-link flex items-center gap-2" href="mailto:coalesceuniversity@gmail.com"><Mail size={14}/>coalesceuniversity@gmail.com</a><a className="footer-link flex items-center gap-2" href="tel:+27832492219"><Phone size={14}/>+27 83 249 2219</a><p className="pt-2 text-neutral-400">South Africa · Serving worldwide</p></div></div>
         </div>
-        <div data-scroll-reveal="up" className="mx-auto mt-14 flex max-w-[80rem] flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs text-neutral-600 sm:flex-row"><span>© {new Date().getFullYear()} Coalesce Digital</span><span className="flex flex-wrap items-center gap-x-4 gap-y-2"><a className="footer-link" href="/privacy">Privacy</a><span>Build. Connect. Grow.</span></span></div>
+        <div data-scroll-reveal="up" className="mx-auto mt-14 flex max-w-[80rem] flex-col justify-between gap-2 border-t border-white/10 pt-6 text-xs text-neutral-600 sm:flex-row"><span>© {new Date().getFullYear()} Coalesce Digital</span><span className="flex flex-wrap items-center gap-x-4 gap-y-2"><a className="footer-link" href="/privacy">Privacy</a><a className="footer-link" href="/terms">Terms of Service</a><span>Build. Connect. Grow.</span></span></div>
       </footer>
-      {!isPrivacyPage && <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} initialService={service} />}
+      {!isLegalPage && <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} initialService={service} />}
     </div>
   );
 }
